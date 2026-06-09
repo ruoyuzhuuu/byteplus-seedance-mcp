@@ -1,6 +1,6 @@
 export const USAGE_GUIDE = `# Seedance 2.0 MCP - Usage Guide
 
-This MCP server wraps the Volcengine ARK Seedance 2.0 video generation API as
+This community MCP adapter wraps the BytePlus ModelArk Seedance video generation API as
 three local stdio tools. Calls require the ARK_API_KEY environment variable.
 
 ## Standard workflow
@@ -16,14 +16,14 @@ three local stdio tools. Calls require the ARK_API_KEY environment variable.
 
 ## Models
 
-- \`doubao-seedance-2-0-260128\` (default): standard, highest-quality Seedance 2.0.
-- \`doubao-seedance-2-0-fast-260128\`: faster / cheaper variant, lower fidelity.
+- \`dreamina-seedance-2-0-260128\` (default): BytePlus Seedance 2.0 model.
+- Set \`ARK_MODEL\` or pass \`model\` explicitly when your account uses another model ID.
 
 ## Parameters (\`seedance_create_task\`)
 
 - \`prompt\` (string, required): natural-language description. Reference media as
   \`[Image1]\`, \`[Video1]\`, \`[Audio1]\` in 1-based order matching your arrays.
-- \`model\` (enum, optional, default \`doubao-seedance-2-0-260128\`).
+- \`model\` (string, optional, defaults to \`ARK_MODEL\` or \`dreamina-seedance-2-0-260128\`).
 - \`duration\` (integer, optional, default \`5\`): seconds, range \`[4, 15]\`.
 - \`ratio\` (enum, optional, default \`16:9\`): one of \`21:9\`, \`16:9\`, \`4:3\`,
   \`1:1\`, \`3:4\`, \`9:16\`, \`adaptive\`.

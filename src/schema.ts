@@ -1,9 +1,7 @@
 import { z } from "zod";
 
-export const SEEDANCE_MODELS = [
-  "doubao-seedance-2-0-260128",
-  "doubao-seedance-2-0-fast-260128",
-] as const;
+const DEFAULT_MODEL =
+  process.env.ARK_MODEL?.trim() || "dreamina-seedance-2-0-260128";
 
 export const RATIOS = [
   "21:9",
@@ -57,10 +55,11 @@ export const createTaskInputShape = {
       "Natural-language description of the desired video. Reference images / videos / audios with [Image1], [Video1], [Audio1] in 1-based order if you provided any.",
     ),
   model: z
-    .enum(SEEDANCE_MODELS)
-    .default("doubao-seedance-2-0-260128")
+    .string()
+    .min(1, "model cannot be empty")
+    .default(DEFAULT_MODEL)
     .describe(
-      "Seedance 2.0 model id. doubao-seedance-2-0-260128 is the standard, highest-quality model. doubao-seedance-2-0-fast-260128 trades quality for latency.",
+      "Seedance model id. Defaults to ARK_MODEL or the BytePlus model dreamina-seedance-2-0-260128.",
     ),
   duration: z
     .number()

@@ -1,6 +1,6 @@
 import type { CreateTaskInput } from "./schema.js";
 
-const DEFAULT_BASE_URL = "https://ark.cn-beijing.volces.com/api/v3";
+const DEFAULT_BASE_URL = "https://ark.ap-southeast.bytepluses.com/api/v3";
 
 export type ContentItem =
   | { type: "text"; text: string }
@@ -56,8 +56,8 @@ function getApiKey(): string {
   const key = process.env.ARK_API_KEY;
   if (!key || key.trim().length === 0) {
     throw new Error(
-      "Missing ARK_API_KEY environment variable. Please set ARK_API_KEY to your Volcengine ARK API key. " +
-        "Get one at https://console.volcengine.com/ark.",
+      "Missing ARK_API_KEY environment variable. Please set ARK_API_KEY to your BytePlus ModelArk API key. " +
+        "Use a BytePlus ModelArk API key for the default BytePlus endpoint.",
     );
   }
   return key.trim();
@@ -143,8 +143,8 @@ function extractApiErrorMessage(body: unknown, status: number): string {
  * Submit a Seedance 2.0 video generation task. Returns immediately with a
  * task id; does not wait for completion.
  *
- * Implements POST /api/v3/contents/generations/tasks per the Volcengine ARK
- * video generation API.
+ * Implements POST /api/v3/contents/generations/tasks per the BytePlus
+ * ModelArk video generation API.
  */
 export async function createSeedanceTask(
   input: CreateTaskInput,

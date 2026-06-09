@@ -1,11 +1,11 @@
 {
-  "name": "seedance-2-mcp",
+  "name": "byteplus-seedance-mcp",
   "version": "0.1.0",
-  "description": "Local stdio MCP server for the Volcengine ARK Seedance 2.0 video generation API.",
+  "description": "Community local stdio MCP adapter for the BytePlus ModelArk Seedance video generation API.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "seedance-2-mcp": "dist/index.js"
+    "byteplus-seedance-mcp": "dist/index.js"
   },
   "files": [
     "dist",
@@ -38,13 +38,13 @@
     "seedance",
     "seedance-2",
     "video-generation",
-    "volcengine",
+    "byteplus",
+    "modelark",
     "ark",
-    "doubao",
     "stdio"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/seedance/seedance-2-mcp.git"
+    "url": "git+https://github.com/ruoyuzhuuu/byteplus-seedance-mcp.git"
   }
 }

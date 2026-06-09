@@ -14,7 +14,7 @@ import {
 } from "./seedance.js";
 import { USAGE_GUIDE } from "./usageGuide.js";
 
-export const SERVER_NAME = "seedance-2-mcp";
+export const SERVER_NAME = "byteplus-seedance-mcp";
 export const SERVER_VERSION = "0.1.0";
 
 export function createServer(): McpServer {
@@ -22,7 +22,7 @@ export function createServer(): McpServer {
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
       instructions:
-        "Seedance 2.0 video generation MCP. Always start by calling seedance_usage_guide before your first call. " +
+        "Community BytePlus Seedance video generation MCP adapter. Always start by calling seedance_usage_guide before your first call. " +
         "Then call seedance_create_task to submit a job and seedance_check_task to poll. " +
         "Generated video URLs expire (~24h) - download promptly.",
     },
@@ -51,7 +51,7 @@ export function createServer(): McpServer {
     {
       title: "Create Seedance 2.0 video generation task",
       description:
-        "Submit a Seedance 2.0 video generation task to the Volcengine ARK API and return the task_id immediately. Does NOT wait for the video to render - poll seedance_check_task afterwards. Reference media URLs must be publicly reachable.",
+        "Submit a Seedance video generation task to the BytePlus ModelArk API and return the task_id immediately. Does NOT wait for the video to render - poll seedance_check_task afterwards. Reference media URLs must be publicly reachable.",
       inputSchema: createTaskInputShape,
       annotations: {
         readOnlyHint: false,
