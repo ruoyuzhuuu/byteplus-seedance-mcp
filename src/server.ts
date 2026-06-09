@@ -15,7 +15,7 @@ import {
 import { USAGE_GUIDE } from "./usageGuide.js";
 
 export const SERVER_NAME = "byteplus-seedance-mcp";
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.2.0";
 
 export function createServer(): McpServer {
   const server = new McpServer(
@@ -23,7 +23,7 @@ export function createServer(): McpServer {
     {
       instructions:
         "Community BytePlus Seedance video generation MCP adapter. Always start by calling seedance_usage_guide before your first call. " +
-        "Then call seedance_create_task to submit a job and seedance_check_task to poll. " +
+        "Then call seedance_create_task to submit a job. Prefer callback_url for webhook delivery; use seedance_check_task as a fallback. " +
         "Generated video URLs expire (~24h) - download promptly.",
     },
   );
@@ -51,7 +51,7 @@ export function createServer(): McpServer {
     {
       title: "Create Seedance 2.0 video generation task",
       description:
-        "Submit a Seedance video generation task to the BytePlus ModelArk API and return the task_id immediately. Does NOT wait for the video to render - poll seedance_check_task afterwards. Reference media URLs must be publicly reachable.",
+        "Submit a Seedance video generation task to BytePlus ModelArk and return the task_id immediately. Provide callback_url to receive webhook status updates, or use seedance_check_task as a polling fallback. Reference media and callback URLs must be publicly reachable.",
       inputSchema: createTaskInputShape,
       annotations: {
         readOnlyHint: false,
@@ -66,10 +66,18 @@ export function createServer(): McpServer {
       }
       try {
         const result = await createSeedanceTask(input);
+        const nextStep = input.callback_url
+          ? [
+              "Webhook configured. BytePlus will POST task status updates to the provided callback URL.",
+              "Use seedance_check_task only if the webhook is delayed or unavailable.",
+            ]
+          : [
+              "No callback_url was provided. Wait 30-90 seconds, then call seedance_check_task with this task_id.",
+            ];
         const human = [
           `Task submitted. task_id: ${result.id}`,
           "",
-          "Next step: wait 30-90 seconds, then call seedance_check_task with this task_id.",
+          ...nextStep,
           "A 15-second job on the standard model usually needs 2-5 minutes total.",
         ].join("\n");
         return {
@@ -80,6 +88,7 @@ export function createServer(): McpServer {
             duration: input.duration,
             ratio: input.ratio,
             resolution: input.resolution,
+            webhook_configured: Boolean(input.callback_url),
             raw: result.raw,
           },
         };

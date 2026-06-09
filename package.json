@@ -1,6 +1,6 @@
 {
   "name": "byteplus-seedance-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Community local stdio MCP adapter for the BytePlus ModelArk Seedance video generation API.",
   "license": "MIT",
   "type": "module",

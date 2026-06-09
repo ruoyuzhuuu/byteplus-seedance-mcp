@@ -32,6 +32,16 @@ const httpUrl = z
     message: "URL must start with http:// or https://",
   });
 
+const publicHttpsUrl = z
+  .string()
+  .url()
+  .refine((u) => u.startsWith("https://"), {
+    message: "callback_url must start with https://",
+  })
+  .describe(
+    "Public HTTPS endpoint that receives BytePlus task-status webhooks. The callback body matches the retrieve-task API response.",
+  );
+
 export const imageItemSchema = z.object({
   url: httpUrl,
   role: z.enum(IMAGE_ROLES).optional(),
@@ -102,6 +112,7 @@ export const createTaskInputShape = {
     .describe(
       "Return the last frame as an image URL alongside the video URL. Useful for chaining segments.",
     ),
+  callback_url: publicHttpsUrl.optional(),
   image_urls: z
     .array(imageItemSchema)
     .max(9, "image_urls accepts at most 9 items")

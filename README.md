@@ -90,10 +90,34 @@ codex mcp list
 ## Typical workflow
 
 1. Call `seedance_usage_guide`.
-2. Call `seedance_create_task` with a prompt and optional public reference
-   media URLs.
-3. Wait, then call `seedance_check_task` with the returned task ID.
-4. Download the generated video promptly because result URLs may expire.
+2. Call `seedance_create_task` with a prompt, optional public reference media
+   URLs, and a public HTTPS `callback_url`.
+3. Receive task status changes at your webhook endpoint.
+4. Use `seedance_check_task` with the returned task ID only as a fallback.
+5. Download the generated video promptly because result URLs may expire.
+
+### Webhook behavior
+
+BytePlus sends a POST request to `callback_url` whenever task status changes.
+The callback payload matches the retrieve-task API response. Terminal callbacks
+that do not receive a successful confirmation within five seconds are retried
+up to three times.
+
+The callback URL must be a publicly reachable HTTPS endpoint. This local stdio
+MCP server is not itself a public webhook receiver and cannot proactively push
+a result into a completed Claude or Codex conversation.
+
+For a minimal receiver, see [`examples/webhook-receiver.mjs`](examples/webhook-receiver.mjs).
+
+```bash
+WEBHOOK_TOKEN=replace-with-a-long-random-value node examples/webhook-receiver.mjs
+```
+
+Expose it through your own HTTPS deployment or secure tunnel, then use:
+
+```text
+https://YOUR_PUBLIC_HOST/webhook?token=YOUR_WEBHOOK_TOKEN
+```
 
 ## Development
 

@@ -3,16 +3,21 @@ export const USAGE_GUIDE = `# Seedance 2.0 MCP - Usage Guide
 This community MCP adapter wraps the BytePlus ModelArk Seedance video generation API as
 three local stdio tools. Calls require the ARK_API_KEY environment variable.
 
-## Standard workflow
+## Recommended webhook workflow
 
-1. Call \`seedance_create_task\` with your prompt (and any reference media URLs).
-   It returns a \`task_id\` immediately and DOES NOT wait for the video to render.
-2. Wait 30-90 seconds.
-3. Call \`seedance_check_task\` with that \`task_id\`.
-4. Repeat step 3 until status is \`succeeded\` or \`failed\`. A 15-second job on the
-   standard model typically takes ~2-5 minutes total.
+1. Deploy a publicly reachable HTTPS webhook receiver.
+2. Call \`seedance_create_task\` with \`callback_url\`, your prompt, and any
+   reference media URLs.
+3. BytePlus POSTs task status changes to the callback URL. The request body
+   matches the retrieve-task API response.
+4. Use \`seedance_check_task\` only as a fallback if webhook delivery is delayed.
 5. If the job succeeded, download the returned \`video_url\` promptly: generated
    URLs from ARK normally expire within 24 hours.
+
+Webhook delivery does not make rendering faster. It removes repeated polling.
+The local stdio MCP cannot receive public webhooks or proactively send a message
+into a closed Codex/Claude turn; the callback must be handled by your own public
+service.
 
 ## Models
 
@@ -34,6 +39,8 @@ three local stdio tools. Calls require the ARK_API_KEY environment variable.
   search. Only allowed when there is NO reference media.
 - \`return_last_frame\` (boolean, optional, default \`false\`): also return the last
   frame as an image URL.
+- \`callback_url\` (string, optional): public HTTPS endpoint that receives status
+  change webhooks. BytePlus retries failed terminal-state callbacks up to 3 times.
 - \`image_urls\` (array, optional, max 9): \`{ url, role? }\`. \`role\` defaults to
   \`reference_image\`. Use \`first_frame\` (and optionally \`last_frame\`) for
   image-to-video animation.
@@ -49,8 +56,8 @@ three local stdio tools. Calls require the ARK_API_KEY environment variable.
   typically within 24 hours. Download them as soon as the task succeeds.
 - All image / video / audio URLs you pass MUST be publicly reachable from the
   internet. Local file paths and intranet URLs do NOT work.
-- A 15-second standard-model job usually needs 2-5 minutes to render. Be patient
-  with polling.
+- A 15-second standard-model job usually needs 2-5 minutes to render. Webhooks
+  reduce polling but do not reduce render time.
 - \`web_search=true\` requires text-only input. If you also pass
   \`image_urls\`, \`video_urls\` or \`audio_urls\`, the create call will be rejected.
 - The MCP never logs or returns your API key. Keep \`ARK_API_KEY\` in your

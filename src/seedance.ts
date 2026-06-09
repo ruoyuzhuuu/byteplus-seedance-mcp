@@ -20,6 +20,7 @@ export interface CreateTaskRequestBody {
   watermark?: boolean;
   tools?: ToolItem[];
   return_last_frame?: boolean;
+  callback_url?: string;
 }
 
 export interface CreateTaskResponse {
@@ -110,6 +111,7 @@ export function buildCreateTaskBody(input: CreateTaskInput): CreateTaskRequestBo
     watermark: input.watermark,
     tools: input.web_search ? [{ type: "web_search" }] : undefined,
     return_last_frame: input.return_last_frame,
+    callback_url: input.callback_url,
   };
 }
 
